@@ -4,9 +4,11 @@
   "description": "Portfólio Profissional Matheus Ribeiro",
   "scripts": {
     "build": "npx tailwindcss -i ./src/input.css -o ./public/css/style.css --minify",
-    "watch": "npx tailwindcss -i ./src/input.css -o ./public/css/style.css --watch"
+    "watch": "npx tailwindcss -i ./src/input.css -o ./public/css/style.css --watch",
+    "cv:docx": "node scripts/gerar-docx.js"
   },
   "devDependencies": {
+    "docx": "^9.16.2",
     "firebase-tools": "^15.26.0",
     "tailwindcss": "^3.4.1"
   }

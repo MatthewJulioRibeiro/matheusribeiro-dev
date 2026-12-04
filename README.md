@@ -15,6 +15,7 @@ Personal portfolio site, live at [matheusribeiro.dev.br](https://matheusribeiro.
 ```bash
 npm run build   # compile Tailwind once, minified (also runs automatically as predeploy)
 npm run watch   # compile Tailwind on file change, for local dev
+npm run cv:docx -- en   # Word CV (one column, ATS-friendly) from cv-data.json; `pt` for Portuguese; default output ~/Downloads/CV_Matheus_Ribeiro_<LANG>.docx
 ```
 
 There's no dev server script — just open `public/index.html` directly in a browser, or serve `public/` with any static file server.
@@ -45,7 +46,7 @@ Requires the Firebase CLI logged in with access to the project in `.firebaserc`.
 
 Everything text-facing (name, summary, experience, projects, skills, languages, education, UI labels) lives in `public/data/cv-data.json`. Keep the `pt` and `en` blocks parallel — every key that exists in one should exist in the other. The `common` block (skills, languages) is shared and not duplicated per language.
 
-If you add or remove a section, remember there are **two render paths** that both need updating in `public/js/main.js`: the live page (`renderPage()` and its helpers) and the hidden PDF template (`renderPDFTemplate()`, targeting `#cv-template` in `index.html`) — they're separate DOM trees so a change to one doesn't automatically show up in the other.
+If you add or remove a section, remember there are **two render paths** that both need updating in `public/js/main.js`: the live page (`renderPage()` and its helpers) and the hidden PDF template (`renderPDFTemplate()`, targeting `#cv-template` in `index.html`) — they're separate DOM trees so a change to one doesn't automatically show up in the other. A third one, `scripts/gerar-docx.js` (Word CV), also reads the JSON; a new section needs adding there too.
 
 ## Notes for future work
 
